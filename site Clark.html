@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Clark RAKOTONDRAZANAKA — Assistant Virtuel Polyvalent / CRM Spécialiste en Back Office </title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#FF6F61;
+  --primary-hover:#e65b50;
+  --secondary:#333;
+  --bg:#f4f4f9;
+  --light:#fff; 
+  --glass: rgba(255,255,255,0.85);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Poppins',sans-serif;background:var(--bg);color:#222}
+
+/* Typography */
+h1,h2,h3{font-family:'Montserrat',sans-serif;margin:0}
+p{margin:.6rem 0;line-height:1.6}
+
+/* Header */
+header{position:relative;background:url('couverture.PNG') center/cover no-repeat;color:#fff;text-align:center;padding:110px 20px 70px}
+header .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.45));z-index:1}
+header .inner{position:relative;z-index:2;max-width:1100px;margin:0 auto}
+header h1{font-size:clamp(1.8rem,4vw,3rem);letter-spacing:0.5px}
+header p{font-size:clamp(.95rem,1.6vw,1.15rem);opacity:.95}
+header .slogan{margin-top:.6rem;font-style:italic;opacity:.95}
+.cta-button{display:inline-block;margin-top:18px;padding:12px 26px;border-radius:10px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;transition:all .18s ease}
+.cta-button:hover{transform:translateY(-3px);background:var(--primary-hover);box-shadow:0 8px 22px rgba(255,111,97,.12)}
+
+/* Nav */
+nav{position:sticky;top:0;background:#222;z-index:1200;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+nav ul{list-style:none;margin:0;padding:12px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-weight:600;transition:color .18s}
+nav a:hover{color:var(--primary)}
+
+/* Sections */
+section{max-width:1100px;margin:0 auto;padding:80px 20px}
+h2{margin-bottom:14px;color:var(--secondary)}
+
+/* About */
+.about-section{display:flex;align-items:center;gap:30px;flex-wrap:wrap;margin-top:20px}
+.about-section img{width:400px;max-width:90%;border-radius:12px;flex-shrink:0}
+.about-section .about-text{flex:1}
+
+/* Collapsible */
+.collapsible{background:var(--primary);color:#fff;cursor:pointer;padding:12px 20px;border:none;border-radius:10px;font-weight:700;width:100%;text-align:left;outline:none;font-size:1rem;transition:background 0.3s}
+.collapsible:hover{background:var(--primary-hover)}
+.content-collapsible{display:none;padding:12px 20px;margin-top:6px;background:var(--light);border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.08)}
+
+/* Services */
+.services-container{display:flex;flex-wrap:wrap;gap:22px;justify-content:center}
+.service-card{width:280px;background:var(--glass);border-radius:12px;padding:18px;backdrop-filter: blur(4px);box-shadow:0 10px 24px rgba(15,15,15,.06);transition:transform .28s, box-shadow .28s,opacity .5s;opacity:0}
+.service-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(15,15,15,.12)}
+.service-card h3{margin-bottom:6px}
+.service-card p{color:#333;font-size:.95rem}
+
+/* Collaboration */
+.collab-section{background:url('D:/Clark site/Photo 2.png') center/cover no-repeat;background-size:cover;color:#fff;padding:80px 20px;border-radius:12px;position:relative;overflow:hidden;margin-top:40px}
+.collab-section::before{content:"";position:absolute;inset:0;background: rgba(0,0,0,0.5);border-radius:12px;z-index:1}
+.collab-section h3,.collab-section p,.collab-section .devis-btn{position:relative;z-index:2;opacity:0;transform: translateY(30px);transition: all 0.8s ease-out}
+.collab-section.visible h3,.collab-section.visible p,.collab-section.visible .devis-btn{opacity:1;transform: translateY(0)}
+.collab-section .devis-btn{display:inline-block;margin-top:20px;padding:12px 28px;background:var(--primary);color:#fff;border-radius:10px;font-weight:700;text-decoration:none;transition: all 0.3s ease}
+.collab-section .devis-btn:hover{background:var(--primary-hover);transform: translateY(-3px);box-shadow:0 8px 22px rgba(255,111,97,0.12)}
+
+/* Témoignages */
+#temoignages{padding:80px 20px;background:#f9f9f9;text-align:center}
+#temoignages .section-title{font-size:2.2rem;margin-bottom:40px;color:#222}
+.testimonials-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;max-width:1100px;margin:auto}
+.testimonial{background:#fff;padding:25px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,0.1);transition: transform 0.3s ease;opacity:0}
+.testimonial:hover{transform: translateY(-8px)}
+.testimonial p{font-style: italic;font-size:1rem;color:#555;margin-bottom:15px}
+.testimonial h4{margin:0;font-size:1.1rem;color:#333;font-weight:bold}
+.testimonial span{font-size:0.9rem;color:#777}
+
+/* Form */
+form{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+input,textarea{border-radius:10px;padding:12px;border:1px solid #ddd;background:#fff;font-size:1rem;transition:box-shadow .18s,border-color .18s}
+input:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 8px 20px rgba(255,111,97,.09)}
+.submit-btn{background:var(--primary);color:#fff;padding:12px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+.submit-btn:hover{background:var(--primary-hover);transform:translateY(-2px)}
+
+/* Contact Floating Button */
+.contact-us-btn{position:fixed;bottom:20px;right:20px;background:var(--primary);color:#fff;padding:14px 20px;border-radius:50px;font-size:16px;font-weight:700;cursor:pointer;z-index:1200;display:flex;align-items:center;justify-content:center;user-select:none;transition: all 0.3s ease}
+.contact-us-btn:hover{transform: translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,0.2)}
+.contact-dropdown{display:none;position:absolute;bottom:60px;right:0;flex-direction:column;background:#fff;color:#333;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,0.15);overflow:hidden;min-width:180px}
+.contact-dropdown a{padding:12px 16px;text-decoration:none;color:#333;font-weight:500;transition: background 0.2s}
+.contact-dropdown a:hover{background:var(--primary);color:#fff}
+
+/* Animations */
+.fade-up,.fade-left,.fade-right{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.appear{opacity:1;transform:translateX(0) translateY(0)}
+
+@media (max-width:900px){
+  .about-section img{width:90%}
+  .service-card{width:min(92vw,320px)}
+  section{padding:60px 16px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="overlay"></div>
+  <div class="inner">
+    <h1>Clark RAKOTONDRAZANAKA</h1>
+    <p>Assistant Virtuel• CRM Spécialiste en Back Office• Community Manager• Graphiste Designer</p>
+    <div class="slogan">Efficacité — Créativité — Réactivité</div>
+    <a class="cta-button" href="#contact">Me contacter</a>
+  </div>
+</header>
+
+<nav aria-label="Navigation principale">
+  <ul>
+    <li><a href="#about">Qui suis-je?</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#collaboration">Collaboration</a></li>
+    <li><a href="#temoignages">Témoignages</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="about">
+  <h2>Qui suis-je?</h2>
+  <div class="about-section fade-up">
+    <img src="C:\Users\clark_he\Desktop\Clark sitePhoto 1.png" alt="Clark RAKOTONDRAZANAKA">
+    <div class="about-text">
+      <p>Je suis Clark Rakotondrazanaka, Assistant Virtuel polyvalent, spécialiste CRM & Back Office, Community Manager, avec plus de 5 ans d’expérience dans l’accompagnement des entrepreneurs, PME et organisations.</p>
+      <p>Si vous cherchez une personne de confiance pour gérer vos tâches administratives et numériques, je suis disponible pour vous accompagner. J'offre une assistance complète, alliant efficacité et réactivité.</p>
+      <button class="collapsible">Ce que je maîtrise</button>
+      <div class="content-collapsible">
+        <p>🔴 Assistance Administrative & Organisation...</p>
+        <p>🔴 Back Office & CRM...</p>
+        <p>🔴 Community Management...</p>
+        <p>🔴 Graphisme & Design...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <h2>Services</h2>
+  <div class="services-container">
+    <div class="service-card fade-left" data-anim>
+      <h3>Gestion administrative</h3>
+      <p>Prise en charge des e-mails, saisie, planification de l'agenda, reporting et automations simples.</p>
+    </div>
+    <div class="service-card fade-up" data-anim data-delay="100">
+      <h3>Création visuels & branding</h3>
+      <p>Visuels réseaux sociaux, supports print et web pour améliorer votre image.</p>
+    </div>
+    <div class="service-card fade-right" data-anim data-delay="200">
+      <h3>CRM, Support & assistance en ligne</h3>
+      <p>CRM, Back office, Support client, gestion des commandes, coordination projets et modération.</p>
+    </div>
+  </div>
+</section>
+
+<section class="collab-section fade-up" id="collaboration">
+  <h3>Comment se déroule la collaboration ?</h3>
+  <p>Avant chaque prestation, nous discutons avec vous...</p>
+  <a href="#contact" class="devis-btn">Demander un devis</a>
+</section>
+
+<section id="temoignages">
+  <h2 class="section-title">Témoignages</h2>
+  <div class="testimonials-container">
+    <div class="testimonial fade-up" data-anim>
+      <p>"Clark est une personne extrêmement fiable..."</p>
+      <h4>Jean Dupont</h4><span>Directeur Marketing - NovaCom</span>
+    </div>
+    <div class="testimonial fade-up" data-anim data-delay="100">
+      <p>"Toujours réactif et créatif !..."</p>
+      <h4>Aina Rakoto</h4><span>Fondatrice - Madagascar Handmade</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <form action="mailto:clarkrakotondrazanaka8@gmail.com" method="post" enctype="text/plain">
+    <input type="text" name="name" placeholder="Votre nom" required>
+    <input type="email" name="email" placeholder="Votre email" required>
+    <textarea name="message" rows="6" placeholder="Votre message..." required></textarea>
+    <button class="submit-btn" type="submit">Envoyer</button>
+  </form>
+</section>
+
+<div class="contact-us-btn" aria-label="Contact Us">
+  Contact Us ▾
+  <div class="contact-dropdown">
+    <a href="tel:+261326488646">📞 Téléphone</a>
+    <a href="https://wa.me/261326488646" target="_blank">💬 WhatsApp</a>
+    <a href="mailto:clarkrakotondrazanaka8@gmail.com">✉️ Email</a>
+    <a href="https://www.linkedin.com/in/clark-rakotondrazanaka-89b928382" target="_blank">🔗 LinkedIn</a>
+    <a href="https://web.facebook.com/clark.ra.9" target="_blank">📘 Facebook</a>
+  </div>
+</div>
+
+<script>
+// Collapsible
+document.querySelectorAll(".collapsible").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    btn.classList.toggle("active");
+    const content = btn.nextElementSibling;
+    content.style.display = content.style.display==="block"?"none":"block";
+  });
+});
+
+// Fade animations
+const appearObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('appear');appearObserver.unobserve(entry.target)}
+  });
+},{threshold:.15});
+document.querySelectorAll('.fade-up,.fade-left,.fade-right').forEach(el=>appearObserver.observe(el));
+
+// Collaboration reveal
+const collabSection=document.querySelector('.collab-section');
+function revealCollab(){if(collabSection.getBoundingClientRect().top<window.innerHeight-50){collabSection.classList.add('visible');window.removeEventListener('scroll',revealCollab);}}
+window.addEventListener('scroll',revealCollab);
+window.addEventListener('load',revealCollab);
+
+// Contact dropdown
+const contactBtn=document.querySelector('.contact-us-btn');
+const contactDropdown=document.querySelector('.contact-dropdown');
+contactBtn.addEventListener('click', e=>{e.stopPropagation();contactDropdown.style.display = contactDropdown.style.display==='flex'?'none':'flex';});
+document.addEventListener('click', e=>{if(!contactBtn.contains(e.target)){contactDropdown.style.display='none';}});
+</script>
+</body>
+</html>
